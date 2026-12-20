@@ -6041,6 +6041,12 @@ export default class ExcalidrawView
       this.canvasColorChangeHook(st);
       return;
     }
+    if ((st.newElement as ExcalidrawElement)?.type === "freedraw") {
+      // A stroke in progress changes on every frame the pen moves. The checks
+      // below walk the whole scene; they run once the stroke is finished and
+      // onChange fires without it.
+      return;
+    }
     if (this.file === this.excalidrawData.file) {
       const nextTrackedAppState = captureTrackedAppState(st);
       const backgroundChanged =
